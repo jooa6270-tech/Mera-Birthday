@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mera 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- مكتبة الكونفيتي (Confetti) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #31103f);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Cairo', sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            direction: rtl;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #app {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            max-width: 420px;
+            max-height: 92vh;
+            margin: auto;
+            position: relative;
+        }
+
+        h1, h2 {
+            color: #ff4d88;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 77, 136, 0.4);
+        }
+
+        p {
+            font-size: 15px;
+            color: #cbd5e1;
+            margin: 8px 0;
+        }
+
+        input {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid #ff4d88;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+            width: 80%;
+            max-width: 300px;
+            margin: 10px 0;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff758c;
+            box-shadow: 0 0 10px rgba(255, 77, 136, 0.5);
+        }
+
+        button {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            background: linear-gradient(45deg, #ff4d88, #ff758c);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 136, 0.4);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 77, 136, 0.6);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            height: 60px;
+        }
+
+        #noBtn {
+            background: #475569;
+            position: absolute;
+            transition: 0.2s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #10b981, #059669);
+        }
+
+        /* تصميم صندوق العداد التنازلي */
+        .countdown-box {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 77, 136, 0.1);
+            border: 1px dashed rgba(255, 77, 136, 0.4);
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin: 10px 0;
+            direction: ltr;
+        }
+
+        .time-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffccff;
+            min-width: 40px;
+        }
+
+        .time-label {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: normal;
+        }
+
+        /* حاوية الصور المتحركة */
+        .scroll-container {
+            width: 90%;
+            max-width: 350px;
+            height: 380px;
+            overflow: hidden;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 77, 136, 0.3);
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            touch-action: pan-y;
+        }
+
+        .scroll-track {
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide-card {
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .slide-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 10px;
+            animation: zoomInImg 0.6s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        @keyframes zoomInImg {
+            0% { transform: scale(0.92); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .caption {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffccff;
+            text-align: center;
+        }
+
+        .loader {
+            width: 80%;
+            max-width: 250px;
+            height: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .loader .bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff4d88, #ff758c);
+            transition: width 0.1s linear;
+        }
+
+        #heartsContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        .heart-float {
+            position: absolute;
+            bottom: -30px;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+
+        .footer-signature {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        #modalOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-card {
+            background: linear-gradient(135deg, #1e1b4b, #31103f);
+            border: 2px solid #ff4d88;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 350px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 77, 136, 0.5);
+            animation: modalPop 0.4s ease;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heartsContainer"></div>
+    <audio id="myAudio" src="https://files.catbox.moe/xsaehp.mp3" loop preload="auto"></audio>
+    <div id="app"></div>
+
+    <!-- نافذة الرسالة الأخيرة -->
+    <div id="modalOverlay">
+        <div class="modal-card">
+            <h3 style="color: #ff4d88; margin-top: 0;">رسالة خاصة جداً 💌✨</h3>
+            <p style="font-size: 15px; color: #fbcfe8; font-weight: bold; line-height: 1.8; font-family: 'Cairo', sans-serif;">
+                عارف إن مفيش هدية هتعبّر عن قيمتك، لكن حبيت أعمل حاجة بسيطة تفضل ذكرى. أتمنى تكون رسمت ابتسامة على وشك، وكل سنة وأنتِ بخير وسعادة، وتحققي كل اللي بتحلمي بيه. 🎂❤️
+            </p>
+            <button id="closeModalBtn" style="margin-top: 15px; padding: 8px 20px; font-size: 14px;">إغلاق 💖</button>
+        </div>
+    </div>
+
+    <script>
+        const app = document.getElementById("app");
+        const bgMusic = document.getElementById("myAudio");
+
+        // 🖼️ الكلام الجديد على الصور بالترتيب الذي طلبته
+        const imagesData = [
+            { src: "https://i.ibb.co/dsLCBRJg/img1.jpg", caption: "1. لازم اكون موحود هنا 😂🤍" },
+            { src: "https://i.ibb.co/rK4dKryJ/img2.jpg", caption: "2. من ونتى صغيره قمر يلهوى 😂❤" },
+            { src: "https://i.ibb.co/yBRTFbp4/img3.jpg", caption: "3. شياكه من يومك 😉✨" },
+            { src: "https://i.ibb.co/gM60rLds/img4.jpg", caption: "4. ديما اشوفك مبسوطه و فرحانه يارب ❤✨" },
+            { src: "https://i.ibb.co/3mhpm5Jg/img5.jpg", caption: "5. اسمي بردو لازم يكون هنا 😂" },
+            { src: "https://i.ibb.co/2YLWH0PN/img6.jpg", caption: "6. اكيد جى هنا غيران منك 😂❤" },
+            { src: "https://i.ibb.co/YBpcpv9D/img7.jpg", caption: "7. يارب ديما اشوفك مبسوطه و فرحانه يارب 🥰" },
+            { src: "https://i.ibb.co/SwQvnbTY/img8.jpg", caption: "8. قولت اجيبهم يسلمو عليكي 😂❤" },
+            { src: "https://i.ibb.co/39rNQctf/img9.jpg", caption: "9. ع الهادى بقا م كدا 😂❤" },
+            { src: "https://i.ibb.co/4nmvS157/img10.jpg", caption: "10. ضحكتك حلوه ع فكرا 🙂😂🤍" }
+        ];
+
+        function createFloatingIcons() {
+            const container = document.getElementById("heartsContainer");
+            if(!container) return;
+            const icons = ['✨', '🎉', '🌸', '🎁', '⭐', '💫', '🌙', '🎈', '❤️'];
+            
+            setInterval(() => {
+                const icon = document.createElement("div");
+                icon.classList.add("heart-float");
+                icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+                icon.style.left = Math.random() * 95 + "vw";
+                icon.style.fontSize = (Math.random() * 15 + 18) + "px";
+                icon.style.animationDuration = (Math.random() * 3 + 3) + "s";
+                container.appendChild(icon);
+                setTimeout(() => icon.remove(), 6000);
+            }, 400);
+        }
+
+        window.onload = function() {
+            createFloatingIcons();
+            renderWelcome();
+        };
+
+        function playAudioSafe() {
+            if (bgMusic) {
+                bgMusic.play().catch(err => console.log("Audio play allowed"));
+            }
+        }
+
+        // 1️⃣ الشاشة الأولى
+        function renderWelcome() {
+            app.innerHTML = `
+            <div class="page">
+                <h1>🎉✨</h1>
+                <h2>Happy Birthday Mera</h2>
+                <p>فيه مفاجأة صغيرة معمولالك من القلب ❤️... اضغطي أبداً لما تكوني جاهزة.</p>
+                <button id="startBtn">ابدأ المفاجأة 🎁</button>
+                <div class="footer-signature">Made with ❤️ by Ahmed</div>
+            </div>
+            `;
+            document.getElementById("startBtn").onclick = function () {
+                playAudioSafe();
+                renderPasswordScreen();
+            };
+        }
+
+        // 2️⃣ شاشة الباسورد مع العد التنازلي وتاريخ الميلاد وزر Yes و No الهارب
+        let countdownTimer = null;
+        function renderPasswordScreen() {
+            app.innerHTML = `
+            <div class="page">
+                <h2>🔒 كلمة السر السرية</h2>
+                <p>فيه كلمة سر واحدة بس هتفتح المفاجأة... جربي لو فاكرة 😉🔑</p>
+                
+                <div class="countdown-box">
+                    <div class="time-item"><span id="hours">00</span><span class="time-label">ساعة</span></div> :
+                    <div class="time-item"><span id="minutes">00</span><span class="time-label">دقيقة</span></div> :
+                    <div class="time-item"><span id="seconds">00</span><span class="time-label">ثانية</span></div>
+                </div>
+
+                <input type="text" id="passInput" placeholder="اكتبي الباسورد هنا...">
+                
+                <!-- تاريخ الميلاد تحت الباسورد كما طلبت -->
+                <p style="font-size: 13px; color: #ff99cc; margin: 2px 0 5px 0; font-weight: bold;">2/8/2007 - اليوم الـى نورتـى الدنيـا فيـه 🌟</p>
+
+                <div class="btn-container" id="btnContainer">
+                    <button id="yesBtn">Yes ❤️</button>
+                    <button id="noBtn">No ❌</button>
+                </div>
+
+                <p id="errorMsg" style="color:#ff4d88; margin-top:5px; display:none; font-weight:bold; font-size:13px;">الباسورد مش صح يا فنان! 😅</p>
+                <div class="footer-signature">Made with ❤️ by Ahmed</div>
+            </div>
+            `;
+
+            startCountdown();
+
+            const noBtn = document.getElementById("noBtn");
+            
+            // حركة هروب زر No عند محاولة الضغط عليه أو الاقتراب منه
+            function moveNoButton() {
+                const x = Math.random() * 140 - 70;
+                const y = Math.random() * 60 - 30;
+                noBtn.style.transform = `translate(${x}px, ${y}px)`;
+            }
+
+            noBtn.onmouseover = moveNoButton;
+            noBtn.onclick = moveNoButton;
+
+            document.getElementById("yesBtn").onclick = function () {
+                const input = document.getElementById("passInput").value.trim();
+                const myAdminPassword = "AdminPassword123"; 
+                const meraBirthdayPassword = "FirstMeet472026"; 
+
+                if (input === myAdminPassword) {
+                    clearInterval(countdownTimer);
+                    playAudioSafe();
+                    renderLoadingScreen();
+                } 
+                else if (input.toLowerCase() === meraBirthdayPassword.toLowerCase()) {
+                    const now = new Date();
+                    const targetDate = new Date("2026-08-02T00:00:00");
+                    if (now >= targetDate) {
+                        clearInterval(countdownTimer);
+                        playAudioSafe();
+                        renderLoadingScreen();
+                    } else {
+                        renderWaitingScreen();
+                    }
+                } else {
+                    document.getElementById("errorMsg").style.display = "block";
+                }
+            };
+        }
+
+        function startCountdown() {
+            const targetDate = new Date("2026-08-02T00:00:00").getTime();
+
+            function updateTime() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    const hElem = document.getElementById("hours");
+                    const mElem = document.getElementById("minutes");
+                    const sElem = document.getElementById("seconds");
+                    if(hElem) hElem.innerText = "00";
+                    if(mElem) mElem.innerText = "00";
+                    if(sElem) sElem.innerText = "00";
+                    clearInterval(countdownTimer);
+                    return;
+                }
+
+                const hours = Math.floor(distance / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                const hElem = document.getElementById("hours");
+                const mElem = document.getElementById("minutes");
+                const sElem = document.getElementById("seconds");
+
+                if(hElem) hElem.innerText = String(hours).padStart(2, '0');
+                if(mElem) mElem.innerText = String(minutes).padStart(2, '0');
+                if(sElem) sElem.innerText = String(seconds).padStart(2, '0');
+            }
+
+            updateTime();
+            countdownTimer = setInterval(updateTime, 1000);
+        }
+
+        // 3️⃣ شاشة الانتظار
+        function renderWaitingScreen() {
+            if(countdownTimer) clearInterval(countdownTimer);
+            app.innerHTML = `
+            <div class="page">
+                <h2>⏳ المفاجأة قيد التحضير</h2>
+                <p>لسه شوية... المفاجأة هتفتح في معادها بالضبط عشان تبقى أحلى. استني اليوم الكبير 🎂✨</p>
+                <div class="footer-signature">Made with ❤️ by Ahmed</div>
+            </div>
+            `;
+        }
+
+        // ⏳ شاشة التحميل
+        function renderLoadingScreen() {
+            if(countdownTimer) clearInterval(countdownTimer);
+            app.innerHTML = `
+            <div class="page">
+                <h2 id="countdownTitle">جاري تحضير المفاجأة... 🎶✨</h2>
+                <div class="loader">
+                    <div class="bar" id="progressBar"></div>
+                </div>
+                <p style="margin-top: 15px; font-size: 16px; color: #ff99cc; font-weight: bold;" id="loadText">3.. 2.. 1.. 🎂</p>
+            </div>
+            `;
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 5;
+                const bar = document.getElementById("progressBar");
+                const loadText = document.getElementById("loadText");
+                if (bar) bar.style.width = progress + "%";
+
+                if(progress === 33) loadText.innerText = "3... 🎂";
+                if(progress === 66) loadText.innerText = "2... ⏳";
+                if(progress === 90) loadText.innerText = "1... 🚀✨";
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    renderMainExperience();
+                }
+            }, 50);
+        }
+
+        let currentScrollIndex = 0;
+        function renderMainExperience() {
+            if(typeof confetti === "function") {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+
+            app.innerHTML = `
+            <div class="page" style="justify-content: flex-start; padding-top: 10px; overflow-y: auto;">
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <button id="musicToggleBtn" style="padding: 6px 14px; font-size: 13px; background: #38bdf8;">🔊 تشغيل / إيقاف الأغنية 🎵</button>
+                </div>
+
+                <div class="scroll-container" id="swipeContainer">
+                    <div class="scroll-track" id="scrollTrack">
+                        ${imagesData.map(img => `
+                            <div class="slide-card">
+                                <img src="${img.src}" alt="Mera">
+                                <div class="caption">${img.caption}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <p style="font-size: 12px; color: #94a3b8; margin: 8px 0;">اسحب يمين ويسار أو استخدم الزر 👇</p>
+
+                <div style="display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; justify-content: center;">
+                    <button onclick="scrollNext()" style="padding: 8px 16px; font-size: 14px; background: #10b981;">الصورة التالية 📸</button>
+                    <button onclick="alert('يارب اكون رسمت ع وشك الابتسامه المطلوبه و متختفيش ابدا 🌚❤')" style="padding: 8px 16px; font-size: 14px; background: #8b5cf6;">رسالة معايدة 💌</button>
+                </div>
+
+                <button id="finalMsgBtn" style="margin-top: 10px; width: 90%; max-width: 380px; background: linear-gradient(45deg, #ec4899, #8b5cf6); padding: 10px; font-size: 15px;">رسالة خاصة جداً 💌✨</button>
+
+                <div class="footer-signature">Made with ❤️ by Ahmed</div>
+            </div>
+            `;
+
+            const container = document.getElementById("swipeContainer");
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            container.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, false);
+
+            container.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, false);
+
+            function handleSwipe() {
+                if (touchEndX < touchStartX - 50) {
+                    scrollNext();
+                }
+                if (touchEndX > touchStartX + 50) {
+                    scrollPrev();
+                }
+            }
+
+            const musicBtn = document.getElementById("musicToggleBtn");
+            musicBtn.onclick = function() {
+                if(bgMusic && !bgMusic.paused) {
+                    bgMusic.pause();
+                    musicBtn.style.background = "#ef4444";
+                    musicBtn.innerText = "🔇 الأغنية متوقفة";
+                } else if(bgMusic) {
+                    bgMusic.play();
+                    musicBtn.style.background = "#38bdf8";
+                    musicBtn.innerText = "🔊 تشغيل / إيقاف الأغنية 🎵";
+                }
+            };
+
+            document.getElementById("finalMsgBtn").onclick = function() {
+                document.getElementById("modalOverlay").style.display = "flex";
+            };
+        }
+
+        document.getElementById("closeModalBtn").onclick = function() {
+            document.getElementById("modalOverlay").style.display = "none";
+        };
+
+        function scrollNext() {
+            currentScrollIndex = (currentScrollIndex + 1) % imagesData.length;
+            updateTrackPosition();
+        }
+
+        function scrollPrev() {
+            currentScrollIndex = (currentScrollIndex - 1 + imagesData.length) % imagesData.length;
+            updateTrackPosition();
+        }
+
+        function updateTrackPosition() {
+            const track = document.getElementById("scrollTrack");
+            if(track) {
+                track.style.transform = `translateY(-${currentScrollIndex * 380}px)`;
+            }
+        }
+    </script>
+</body>
+</html>
